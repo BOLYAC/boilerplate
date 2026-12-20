@@ -18,3 +18,4 @@ Route::middleware('auth:api')->get('/user', function (Request $request) {
 });
 
 Route::match(['get', 'post'], '/webhooks/meta/whatsapp', 'Meta\WhatsAppWebhookController@handle');
+Route::match(['get', 'post'], '/webhooks/meta/lead-ads', 'Meta\LeadAdsWebhookController@handle');

@@ -25,6 +25,7 @@ class Kernel extends ConsoleKernel
     protected function schedule(Schedule $schedule)
     {
         $schedule->job(new \App\Jobs\RefreshMetaTokens)->daily();
+        $schedule->command('meta:sync-leads')->hourly();
     }
 
     /**
