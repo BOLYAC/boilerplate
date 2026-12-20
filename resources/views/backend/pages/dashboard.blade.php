@@ -26,7 +26,7 @@
         <div class="content">
             <div class="container-fluid">
                 <div class="row">
-                    @widget('all_users')
+                    @include('widgets.all_users')
                 </div>
                 <div style="display: flex; justify-content: center; align-items: center;">
                     <img src="{{ asset('backend/img/undraw_dashboard_nklg.svg') }}" alt="">
