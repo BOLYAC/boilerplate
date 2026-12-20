@@ -22,6 +22,17 @@ class LeadAdsWebhookController extends Controller
             return response('Forbidden', 403);
         }
 
+        $secret = config('services.meta.app_secret');
+        $signature = $request->header('X-Hub-Signature-256');
+
+        if ($secret) {
+            $expected = 'sha256='.hash_hmac('sha256', $request->getContent(), $secret);
+
+            if (! $signature || ! hash_equals($expected, $signature)) {
+                return response('Forbidden', 403);
+            }
+        }
+
         Log::info('Lead Ads webhook received', ['payload' => $request->all()]);
 
         foreach ($request->input('entry', []) as $entry) {

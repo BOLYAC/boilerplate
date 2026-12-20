@@ -112,6 +112,23 @@ class LeadAdsTest extends TestCase
         );
     }
 
+    public function test_webhook_requires_valid_signature_when_app_secret_configured(): void
+    {
+        config()->set('services.meta.app_secret', 'test-secret');
+
+        $content = json_encode(['entry' => []]);
+
+        $this->call('POST', '/api/webhooks/meta/lead-ads', [], [], [], ['CONTENT_TYPE' => 'application/json'], $content)
+            ->assertForbidden();
+
+        $signature = 'sha256='.hash_hmac('sha256', $content, 'test-secret');
+
+        $this->call('POST', '/api/webhooks/meta/lead-ads', [], [], [], [
+            'CONTENT_TYPE' => 'application/json',
+            'HTTP_X_HUB_SIGNATURE_256' => $signature,
+        ], $content)->assertOk();
+    }
+
     public function test_scheduled_sync_command_imports_form_leads(): void
     {
         Http::fake(function ($request) {

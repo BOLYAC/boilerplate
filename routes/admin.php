@@ -12,4 +12,6 @@ Route::namespace('Backend')->prefix('admin')->name('admin.')->middleware(['auth'
     Route::get('whatsapp', 'WhatsAppController@index')->name('whatsapp.index')->middleware('permission:manage whatsapp');
     Route::get('whatsapp/contacts/{contact}', 'WhatsAppController@show')->name('whatsapp.show')->middleware('permission:manage whatsapp');
     Route::post('whatsapp/contacts/{contact}/messages', 'WhatsAppController@send')->name('whatsapp.send')->middleware('permission:manage whatsapp');
+    Route::get('failed-jobs', 'FailedJobsController@index')->name('failed-jobs.index')->middleware('permission:view failed jobs');
+    Route::post('failed-jobs/{id}/retry', 'FailedJobsController@retry')->name('failed-jobs.retry')->middleware('permission:view failed jobs');
 });

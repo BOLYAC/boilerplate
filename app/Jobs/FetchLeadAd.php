@@ -15,6 +15,8 @@ class FetchLeadAd implements ShouldQueue
 
     public $tries = 3;
 
+    public $backoff = [10, 30];
+
     public function __construct(
         public string $leadgenId,
         public ?string $formId = null,

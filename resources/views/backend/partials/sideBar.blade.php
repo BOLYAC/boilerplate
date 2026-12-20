@@ -69,6 +69,14 @@
                         </a>
                     </li>
                 @endcan
+                @can('view failed jobs')
+                    <li class="nav-item">
+                        <a href="{{ route('admin.failed-jobs.index') }}" class="nav-link">
+                            <i class="nav-icon fas fa-exclamation-triangle text-cyan"></i>
+                            <p>{{ __('Failed Jobs') }}</p>
+                        </a>
+                    </li>
+                @endcan
             </ul>
         </nav>
         <!-- /.sidebar-menu -->
