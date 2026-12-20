@@ -30,4 +30,12 @@ return [
         'region' => env('AWS_DEFAULT_REGION', 'us-east-1'),
     ],
 
+    'meta' => [
+        'app_id' => env('META_APP_ID'),
+        'app_secret' => env('META_APP_SECRET'),
+        'graph_version' => env('META_GRAPH_VERSION', 'v21.0'),
+        'whatsapp_verify_token' => env('META_WHATSAPP_VERIFY_TOKEN'),
+        'lead_ads_verify_token' => env('META_LEAD_ADS_VERIFY_TOKEN'),
+    ],
+
 ];

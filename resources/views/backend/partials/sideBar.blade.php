@@ -53,6 +53,14 @@
                         </a>
                     </li>
                 @endcan
+                @can('manage meta connections')
+                    <li class="nav-item">
+                        <a href="{{ route('admin.meta-connections.index') }}" class="nav-link">
+                            <i class="nav-icon fas fa-plug text-cyan"></i>
+                            <p>{{ __('Meta Connections') }}</p>
+                        </a>
+                    </li>
+                @endcan
             </ul>
         </nav>
         <!-- /.sidebar-menu -->

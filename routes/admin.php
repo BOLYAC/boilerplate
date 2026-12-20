@@ -8,4 +8,5 @@ Route::namespace('Backend')->prefix('admin')->name('admin.')->middleware(['auth'
     Route::resource('contacts', 'ContactController')->except('show')->middleware('permission:manage contacts');
     Route::resource('leads', 'LeadController')->except('show')->middleware('permission:manage leads');
     Route::resource('clients', 'ClientController')->except('show')->middleware('permission:manage clients');
+    Route::resource('meta-connections', 'MetaConnectionController')->except('show')->middleware('permission:manage meta connections');
 });
