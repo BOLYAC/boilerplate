@@ -18,4 +18,9 @@ class Contact extends Model
     {
         return $this->hasMany(Client::class);
     }
+
+    public function whatsappMessages(): HasMany
+    {
+        return $this->hasMany(WhatsAppMessage::class);
+    }
 }

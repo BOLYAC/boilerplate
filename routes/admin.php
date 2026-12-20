@@ -9,4 +9,7 @@ Route::namespace('Backend')->prefix('admin')->name('admin.')->middleware(['auth'
     Route::resource('leads', 'LeadController')->except('show')->middleware('permission:manage leads');
     Route::resource('clients', 'ClientController')->except('show')->middleware('permission:manage clients');
     Route::resource('meta-connections', 'MetaConnectionController')->except('show')->middleware('permission:manage meta connections');
+    Route::get('whatsapp', 'WhatsAppController@index')->name('whatsapp.index')->middleware('permission:manage whatsapp');
+    Route::get('whatsapp/contacts/{contact}', 'WhatsAppController@show')->name('whatsapp.show')->middleware('permission:manage whatsapp');
+    Route::post('whatsapp/contacts/{contact}/messages', 'WhatsAppController@send')->name('whatsapp.send')->middleware('permission:manage whatsapp');
 });

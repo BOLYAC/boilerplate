@@ -15,6 +15,7 @@ class DatabaseSeeder extends Seeder
             'manage leads',
             'manage clients',
             'manage meta connections',
+            'manage whatsapp',
         ];
 
         foreach ($permissions as $permission) {

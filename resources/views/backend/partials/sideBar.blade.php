@@ -61,6 +61,14 @@
                         </a>
                     </li>
                 @endcan
+                @can('manage whatsapp')
+                    <li class="nav-item">
+                        <a href="{{ route('admin.whatsapp.index') }}" class="nav-link">
+                            <i class="nav-icon fab fa-whatsapp text-cyan"></i>
+                            <p>{{ __('WhatsApp') }}</p>
+                        </a>
+                    </li>
+                @endcan
             </ul>
         </nav>
         <!-- /.sidebar-menu -->
