@@ -3,14 +3,23 @@
 namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
+use Spatie\Permission\Models\Permission;
+use Spatie\Permission\Models\Role;
 
 class DatabaseSeeder extends Seeder
 {
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
-        // $this->call(UsersTableSeeder::class);
+        $permissions = [
+            'manage contacts',
+            'manage leads',
+            'manage clients',
+        ];
+
+        foreach ($permissions as $permission) {
+            Permission::findOrCreate($permission);
+        }
+
+        Role::findOrCreate('administrator')->syncPermissions($permissions);
     }
 }

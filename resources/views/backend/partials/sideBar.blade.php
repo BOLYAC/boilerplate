@@ -29,14 +29,30 @@
                         <i class="nav-icon fas fa-tachometer-alt text-blue"></i>{{ __('Dashboard') }}
                     </a>
                 </li>
-                <li class="nav-item">
-                    <a href="#" class="nav-link">
-                        <i class="nav-icon fas fa-users text-cyan"></i>
-                        <p>
-                            {{ __('user') }}
-                        </p>
-                    </a>
-                </li>
+                @can('manage contacts')
+                    <li class="nav-item">
+                        <a href="{{ route('admin.contacts.index') }}" class="nav-link">
+                            <i class="nav-icon fas fa-address-book text-cyan"></i>
+                            <p>{{ __('Contacts') }}</p>
+                        </a>
+                    </li>
+                @endcan
+                @can('manage leads')
+                    <li class="nav-item">
+                        <a href="{{ route('admin.leads.index') }}" class="nav-link">
+                            <i class="nav-icon fas fa-filter text-cyan"></i>
+                            <p>{{ __('Leads') }}</p>
+                        </a>
+                    </li>
+                @endcan
+                @can('manage clients')
+                    <li class="nav-item">
+                        <a href="{{ route('admin.clients.index') }}" class="nav-link">
+                            <i class="nav-icon fas fa-user-check text-cyan"></i>
+                            <p>{{ __('Clients') }}</p>
+                        </a>
+                    </li>
+                @endcan
             </ul>
         </nav>
         <!-- /.sidebar-menu -->
